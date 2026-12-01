@@ -1,0 +1,1804 @@
+{
+  "generado_con": "npm run esquema",
+  "motor": "sqlite (node:sqlite), STRICT tables",
+  "archivo_base": "data/recetario.db",
+  "migraciones": [
+    "001_inicial.sql"
+  ],
+  "convencion": {
+    "nombres": "lowercase snake_case, plural table names",
+    "ids": "UUID",
+    "fechas": "UTC, ISO 8601: 2026-01-31T10:30:00Z",
+    "campos_comunes": [
+      "id",
+      "creado_en",
+      "creado_por",
+      "actualizado_en",
+      "actualizado_por",
+      "borrado_en"
+    ]
+  },
+  "tablas": [
+    {
+      "nombre": "cambios",
+      "tecnica": true,
+      "id": "integer",
+      "columnas": [
+        {
+          "nombre": "id",
+          "tipo": "INTEGER",
+          "obligatorio": false,
+          "clave": true,
+          "por_defecto": null
+        },
+        {
+          "nombre": "tabla",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "fila_id",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "campo",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "antes",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "despues",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "en",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "por",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        }
+      ],
+      "enlaces": [],
+      "indices": [
+        {
+          "nombre": "cambios_fila",
+          "unico": false,
+          "columnas": [
+            "tabla",
+            "fila_id"
+          ]
+        }
+      ],
+      "convencion": {
+        "cumple": true,
+        "problemas": []
+      }
+    },
+    {
+      "nombre": "chat_mensajes",
+      "tecnica": false,
+      "id": "uuid",
+      "columnas": [
+        {
+          "nombre": "id",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": true,
+          "por_defecto": null
+        },
+        {
+          "nombre": "usuario",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "receta_id",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "orden",
+          "tipo": "INTEGER",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "rol",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "texto",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "hipotesis",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "propuesta",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "paso",
+          "tipo": "INTEGER",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "version",
+          "tipo": "INTEGER",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "fecha",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "creado_en",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "creado_por",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "actualizado_en",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "actualizado_por",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "borrado_en",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "procedencia",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "procedencia_ref",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        }
+      ],
+      "enlaces": [],
+      "indices": [],
+      "convencion": {
+        "cumple": true,
+        "problemas": []
+      }
+    },
+    {
+      "nombre": "cocinadas",
+      "tecnica": false,
+      "id": "hex12",
+      "columnas": [
+        {
+          "nombre": "id",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": true,
+          "por_defecto": null
+        },
+        {
+          "nombre": "usuario",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "receta_id",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "version",
+          "tipo": "INTEGER",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "fecha",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "escala",
+          "tipo": "REAL",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "estrellas",
+          "tipo": "INTEGER",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "chips",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": "'[]'"
+        },
+        {
+          "nombre": "cambie",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "salio",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "proxima",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "foto",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "creado_en",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "creado_por",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "actualizado_en",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "actualizado_por",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "borrado_en",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "procedencia",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "procedencia_ref",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        }
+      ],
+      "enlaces": [],
+      "indices": [],
+      "convencion": {
+        "cumple": false,
+        "problemas": [
+          "id is hex12, not UUID"
+        ]
+      }
+    },
+    {
+      "nombre": "compras",
+      "tecnica": false,
+      "id": "hex12",
+      "columnas": [
+        {
+          "nombre": "id",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": true,
+          "por_defecto": null
+        },
+        {
+          "nombre": "orden",
+          "tipo": "INTEGER",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "nombre",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "categoria",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "producto_id",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "para",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": "'[]'"
+        },
+        {
+          "nombre": "tachado",
+          "tipo": "INTEGER",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": "0"
+        },
+        {
+          "nombre": "creado_en",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "creado_por",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "actualizado_en",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "actualizado_por",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "borrado_en",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "procedencia",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "procedencia_ref",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        }
+      ],
+      "enlaces": [
+        {
+          "columna": "producto_id",
+          "tabla": "productos",
+          "a": "id"
+        }
+      ],
+      "indices": [],
+      "convencion": {
+        "cumple": false,
+        "problemas": [
+          "id is hex12, not UUID"
+        ]
+      }
+    },
+    {
+      "nombre": "ejecuciones_ia",
+      "tecnica": false,
+      "id": "uuid",
+      "columnas": [
+        {
+          "nombre": "id",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": true,
+          "por_defecto": null
+        },
+        {
+          "nombre": "para_que",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "proveedor",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "modelo",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "tokens_entrada",
+          "tipo": "INTEGER",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "tokens_salida",
+          "tipo": "INTEGER",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "coste_usd",
+          "tipo": "REAL",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "empezo_en",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "termino_en",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "ms",
+          "tipo": "INTEGER",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "ok",
+          "tipo": "INTEGER",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "motivo",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "creado_en",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "creado_por",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "actualizado_en",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "actualizado_por",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "borrado_en",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "procedencia",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "procedencia_ref",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        }
+      ],
+      "enlaces": [],
+      "indices": [],
+      "convencion": {
+        "cumple": true,
+        "problemas": []
+      }
+    },
+    {
+      "nombre": "favoritas",
+      "tecnica": false,
+      "id": "uuid",
+      "columnas": [
+        {
+          "nombre": "id",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": true,
+          "por_defecto": null
+        },
+        {
+          "nombre": "usuario",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "receta_id",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "orden",
+          "tipo": "INTEGER",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "creado_en",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "creado_por",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "actualizado_en",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "actualizado_por",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "borrado_en",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "procedencia",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "procedencia_ref",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        }
+      ],
+      "enlaces": [],
+      "indices": [
+        {
+          "nombre": "favoritas_una",
+          "unico": true,
+          "columnas": [
+            "usuario",
+            "receta_id"
+          ]
+        }
+      ],
+      "convencion": {
+        "cumple": true,
+        "problemas": []
+      }
+    },
+    {
+      "nombre": "ids_usados",
+      "tecnica": true,
+      "id": "composite (clase, id)",
+      "columnas": [
+        {
+          "nombre": "clase",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": true,
+          "por_defecto": null
+        },
+        {
+          "nombre": "id",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": true,
+          "por_defecto": null
+        }
+      ],
+      "enlaces": [],
+      "indices": [],
+      "convencion": {
+        "cumple": true,
+        "problemas": []
+      }
+    },
+    {
+      "nombre": "migraciones",
+      "tecnica": true,
+      "id": "file name",
+      "columnas": [
+        {
+          "nombre": "nombre",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": true,
+          "por_defecto": null
+        },
+        {
+          "nombre": "aplicada_en",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        }
+      ],
+      "enlaces": [],
+      "indices": [],
+      "convencion": {
+        "cumple": true,
+        "problemas": []
+      }
+    },
+    {
+      "nombre": "plan_comidas",
+      "tecnica": false,
+      "id": "uuid",
+      "columnas": [
+        {
+          "nombre": "id",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": true,
+          "por_defecto": null
+        },
+        {
+          "nombre": "fecha",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "momento",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "receta_id",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "receta_nombre",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "escala",
+          "tipo": "REAL",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": "1"
+        },
+        {
+          "nombre": "creado_en",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "creado_por",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "actualizado_en",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "actualizado_por",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "borrado_en",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "procedencia",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "procedencia_ref",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        }
+      ],
+      "enlaces": [],
+      "indices": [
+        {
+          "nombre": "plan_comidas_hueco",
+          "unico": true,
+          "columnas": [
+            "fecha",
+            "momento"
+          ]
+        }
+      ],
+      "convencion": {
+        "cumple": true,
+        "problemas": []
+      }
+    },
+    {
+      "nombre": "productos",
+      "tecnica": false,
+      "id": "slug",
+      "columnas": [
+        {
+          "nombre": "id",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": true,
+          "por_defecto": null
+        },
+        {
+          "nombre": "nombre",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "categoria",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "estado",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "proteina_100g",
+          "tipo": "REAL",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "azucar_100g",
+          "tipo": "REAL",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "g_cda",
+          "tipo": "REAL",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "creado_en",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "creado_por",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "actualizado_en",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "actualizado_por",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "borrado_en",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "procedencia",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "procedencia_ref",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        }
+      ],
+      "enlaces": [],
+      "indices": [],
+      "convencion": {
+        "cumple": false,
+        "problemas": [
+          "id is slug, not UUID"
+        ]
+      }
+    },
+    {
+      "nombre": "receta_fotos",
+      "tecnica": false,
+      "id": "uuid",
+      "columnas": [
+        {
+          "nombre": "id",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": true,
+          "por_defecto": null
+        },
+        {
+          "nombre": "receta_id",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "orden",
+          "tipo": "INTEGER",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "archivo",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "ruta",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "bytes",
+          "tipo": "INTEGER",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "sha256",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "portada",
+          "tipo": "INTEGER",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": "0"
+        },
+        {
+          "nombre": "es_captura",
+          "tipo": "INTEGER",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": "0"
+        },
+        {
+          "nombre": "fecha",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "creado_en",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "creado_por",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "actualizado_en",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "actualizado_por",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "borrado_en",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "procedencia",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "procedencia_ref",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        }
+      ],
+      "enlaces": [
+        {
+          "columna": "receta_id",
+          "tabla": "recetas",
+          "a": "id"
+        }
+      ],
+      "indices": [],
+      "convencion": {
+        "cumple": true,
+        "problemas": []
+      }
+    },
+    {
+      "nombre": "receta_ingredientes",
+      "tecnica": false,
+      "id": "uuid",
+      "columnas": [
+        {
+          "nombre": "id",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": true,
+          "por_defecto": null
+        },
+        {
+          "nombre": "receta_id",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "orden",
+          "tipo": "INTEGER",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "grupo",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "nombre",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "gramos",
+          "tipo": "REAL",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "gramos_aprox",
+          "tipo": "INTEGER",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": "0"
+        },
+        {
+          "nombre": "ml",
+          "tipo": "INTEGER",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": "0"
+        },
+        {
+          "nombre": "medida",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "opcional",
+          "tipo": "INTEGER",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": "0"
+        },
+        {
+          "nombre": "producto_id",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "producto_nombre",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "alimento",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "creado_en",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "creado_por",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "actualizado_en",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "actualizado_por",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "borrado_en",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "procedencia",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "procedencia_ref",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        }
+      ],
+      "enlaces": [
+        {
+          "columna": "producto_id",
+          "tabla": "productos",
+          "a": "id"
+        },
+        {
+          "columna": "receta_id",
+          "tabla": "recetas",
+          "a": "id"
+        }
+      ],
+      "indices": [
+        {
+          "nombre": "receta_ingredientes_orden",
+          "unico": true,
+          "columnas": [
+            "receta_id",
+            "orden"
+          ]
+        }
+      ],
+      "convencion": {
+        "cumple": true,
+        "problemas": []
+      }
+    },
+    {
+      "nombre": "receta_pasos",
+      "tecnica": false,
+      "id": "uuid",
+      "columnas": [
+        {
+          "nombre": "id",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": true,
+          "por_defecto": null
+        },
+        {
+          "nombre": "receta_id",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "orden",
+          "tipo": "INTEGER",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "texto",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "creado_en",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "creado_por",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "actualizado_en",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "actualizado_por",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "borrado_en",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "procedencia",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "procedencia_ref",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        }
+      ],
+      "enlaces": [
+        {
+          "columna": "receta_id",
+          "tabla": "recetas",
+          "a": "id"
+        }
+      ],
+      "indices": [
+        {
+          "nombre": "receta_pasos_orden",
+          "unico": true,
+          "columnas": [
+            "receta_id",
+            "orden"
+          ]
+        }
+      ],
+      "convencion": {
+        "cumple": true,
+        "problemas": []
+      }
+    },
+    {
+      "nombre": "receta_versiones",
+      "tecnica": false,
+      "id": "uuid",
+      "columnas": [
+        {
+          "nombre": "id",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": true,
+          "por_defecto": null
+        },
+        {
+          "nombre": "receta_id",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "version",
+          "tipo": "INTEGER",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "fecha",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "cambio",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "receta",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "creado_en",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "creado_por",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "actualizado_en",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "actualizado_por",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "borrado_en",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "procedencia",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "procedencia_ref",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        }
+      ],
+      "enlaces": [
+        {
+          "columna": "receta_id",
+          "tabla": "recetas",
+          "a": "id"
+        }
+      ],
+      "indices": [],
+      "convencion": {
+        "cumple": true,
+        "problemas": []
+      }
+    },
+    {
+      "nombre": "recetas",
+      "tecnica": false,
+      "id": "slug",
+      "columnas": [
+        {
+          "nombre": "id",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": true,
+          "por_defecto": null
+        },
+        {
+          "nombre": "usuario",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "compartida_con",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": "'[]'"
+        },
+        {
+          "nombre": "nombre",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "momento",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "momento_original",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "categoria",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "estado",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "estado_original",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "nota_estado",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "version",
+          "tipo": "INTEGER",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": "1"
+        },
+        {
+          "nombre": "raciones",
+          "tipo": "REAL",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "prep_min",
+          "tipo": "REAL",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "coccion_min",
+          "tipo": "REAL",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "dificultad",
+          "tipo": "INTEGER",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "editada",
+          "tipo": "INTEGER",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": "0"
+        },
+        {
+          "nombre": "resumen",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "importada",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "equipo",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "reglas",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "avisos",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "por_que",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "secciones",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "notas",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "historial",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "fuente",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "creado_en",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "creado_por",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "actualizado_en",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "actualizado_por",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "borrado_en",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "procedencia",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
+          "por_defecto": null
+        },
+        {
+          "nombre": "procedencia_ref",
+          "tipo": "TEXT",
+          "obligatorio": false,
+          "clave": false,
+          "por_defecto": null
+        }
+      ],
+      "enlaces": [],
+      "indices": [],
+      "convencion": {
+        "cumple": false,
+        "problemas": [
+          "id is slug, not UUID"
+        ]
+      }
+    }
+  ]
+}

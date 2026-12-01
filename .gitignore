@@ -7,7 +7,8 @@
 
 # Your own data: never committed
 datos/
-salida/
+salida/*
+!salida/esquema.json
 private/
 data/*.db
 *.sqlite

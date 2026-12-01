@@ -12,7 +12,7 @@ import { comprobar } from '../src/base/comprobar.ts';
 
 const { values } = parseArgs({ options: { origen: { type: 'string' }, destino: { type: 'string' }, rehacer: { type: 'boolean' } } });
 const origen = path.resolve(values.origen ?? ruta('datos'));
-const destino = path.resolve(values.destino ?? path.join(RAIZ, 'base-prueba', 'recetario.db'));
+const destino = path.resolve(values.destino ?? path.join(RAIZ, 'data', 'recetario.db'));
 const salir = (mensaje: string): never => { console.error(mensaje); process.exit(1); };
 
 const relativo = path.relative(origen, destino);

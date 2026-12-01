@@ -1,5 +1,7 @@
 # Recetario IA
 
+[![tests](https://github.com/alexaarce/recetario-ia/actions/workflows/tests.yml/badge.svg)](https://github.com/alexaarce/recetario-ia/actions/workflows/tests.yml)
+
 A private, local recipe book with an AI cooking assistant. It runs on your own computer, keeps your recipes as plain files, and never needs an account.
 
 ![Recipe list](docs/screenshot.png)
@@ -17,6 +19,14 @@ Healthy recipes end up scattered across screenshots, notes, chats and videos. Wh
 3. **Helps you cook.** A step-by-step cooking mode, a chat with the AI chef about the recipe you are making, and a "How did it go?" log that the AI uses to suggest improvements.
 4. **Plans your week.** Drag recipes into a weekly plan and get a shopping list from it, checked against what you already have in your pantry.
 5. **Checks your rules.** Rules in `config/reglas.json` are checked by the app itself, not only by the AI. The examples are "vegetarian" and "gluten-free" (blocked) and "contains nuts" (warning). Change them to your own.
+
+## Architecture
+
+A small Node.js server with no framework and no build step serves a plain-JavaScript page and stores your data locally (JSON files today, SQLite through `node:sqlite` next, one database per app in `data/<id>.db`). It only listens on `127.0.0.1`, protects every change with a CSRF token and reads AI keys only from environment variables. The AI provider (Claude, OpenAI or a local model with Ollama) is chosen with an environment variable, without touching the app logic.
+
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): stack, component diagram, data flow, scaling, security and AI providers.
+- [docs/DATA-MODEL.md](docs/DATA-MODEL.md) and [salida/esquema.json](salida/esquema.json): database schema and conventions.
+- [AGENTS.md](AGENTS.md): rules for coding agents working in this repo.
 
 ## Requirements
 

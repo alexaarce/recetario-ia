@@ -11,10 +11,11 @@
     "start": "node src/servidor.ts",
     "ejemplo": "node scripts/cargar-ejemplo.ts",
     "copia": "node scripts/copia.ts",
-    "test": "node --test pruebas/",
+    "test": "node --test \"pruebas/*.test.ts\"",
     "contraste": "node scripts/contraste.mjs",
     "importar-base": "node scripts/importar-base.ts",
-    "iconos": "node scripts/icono-png.mjs"
+    "iconos": "node scripts/icono-png.mjs",
+    "esquema": "node scripts/esquema.ts"
   },
   "dependencies": {
     "zod": "4.6.7"
