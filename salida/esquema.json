@@ -3,7 +3,8 @@
   "motor": "sqlite (node:sqlite), STRICT tables",
   "archivo_base": "data/recetario.db",
   "migraciones": [
-    "001_inicial.sql"
+    "001_inicial.sql",
+    "002_uuid_y_fechas_utc.sql"
   ],
   "convencion": {
     "nombres": "lowercase snake_case, plural table names",
@@ -239,7 +240,7 @@
     {
       "nombre": "cocinadas",
       "tecnica": false,
-      "id": "hex12",
+      "id": "uuid",
       "columnas": [
         {
           "nombre": "id",
@@ -378,16 +379,14 @@
       "enlaces": [],
       "indices": [],
       "convencion": {
-        "cumple": false,
-        "problemas": [
-          "id is hex12, not UUID"
-        ]
+        "cumple": true,
+        "problemas": []
       }
     },
     {
       "nombre": "compras",
       "tecnica": false,
-      "id": "hex12",
+      "id": "uuid",
       "columnas": [
         {
           "nombre": "id",
@@ -497,10 +496,8 @@
       ],
       "indices": [],
       "convencion": {
-        "cumple": false,
-        "problemas": [
-          "id is hex12, not UUID"
-        ]
+        "cumple": true,
+        "problemas": []
       }
     },
     {
@@ -918,13 +915,20 @@
     {
       "nombre": "productos",
       "tecnica": false,
-      "id": "slug",
+      "id": "uuid",
       "columnas": [
         {
           "nombre": "id",
           "tipo": "TEXT",
           "obligatorio": true,
           "clave": true,
+          "por_defecto": null
+        },
+        {
+          "nombre": "slug",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
           "por_defecto": null
         },
         {
@@ -1020,12 +1024,18 @@
         }
       ],
       "enlaces": [],
-      "indices": [],
+      "indices": [
+        {
+          "nombre": "productos_slug",
+          "unico": true,
+          "columnas": [
+            "slug"
+          ]
+        }
+      ],
       "convencion": {
-        "cumple": false,
-        "problemas": [
-          "id is slug, not UUID"
-        ]
+        "cumple": true,
+        "problemas": []
       }
     },
     {
@@ -1557,13 +1567,20 @@
     {
       "nombre": "recetas",
       "tecnica": false,
-      "id": "slug",
+      "id": "uuid",
       "columnas": [
         {
           "nombre": "id",
           "tipo": "TEXT",
           "obligatorio": true,
           "clave": true,
+          "por_defecto": null
+        },
+        {
+          "nombre": "slug",
+          "tipo": "TEXT",
+          "obligatorio": true,
+          "clave": false,
           "por_defecto": null
         },
         {
@@ -1792,12 +1809,18 @@
         }
       ],
       "enlaces": [],
-      "indices": [],
+      "indices": [
+        {
+          "nombre": "recetas_slug",
+          "unico": true,
+          "columnas": [
+            "slug"
+          ]
+        }
+      ],
       "convencion": {
-        "cumple": false,
-        "problemas": [
-          "id is slug, not UUID"
-        ]
+        "cumple": true,
+        "problemas": []
       }
     }
   ]

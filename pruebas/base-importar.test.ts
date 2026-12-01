@@ -11,6 +11,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { cabecerasEscritura } from './ayuda.ts';
 import { leerOrigen } from '../src/base/origen.ts';
 import { comprobar } from '../src/base/comprobar.ts';
+import { ES_UUID, uuidDe } from '../src/base/uuids.ts';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TMP = mkdtempSync(path.join(tmpdir(), 'recetario-importar-'));
@@ -86,7 +87,7 @@ test('importa todo, coincide campo a campo y no toca la carpeta que lee', () => 
   assert.equal(n('recetas WHERE borrado_en IS NULL'), 6);
   assert.equal(n('recetas WHERE borrado_en IS NOT NULL'), 1);
   assert.equal(n("recetas WHERE procedencia = 'importado_md'"), 0);
-  assert.equal(n("recetas WHERE id = 'prueba-de-base' AND procedencia = 'manual' AND version = 2 AND creado_por = 'importado'"), 1);
+  assert.equal(n("recetas WHERE slug = 'prueba-de-base' AND procedencia = 'manual' AND version = 2 AND creado_por = 'importado'"), 1);
   assert.equal(n('receta_versiones'), 1);
   assert.equal(n('receta_fotos WHERE borrado_en IS NULL AND sha256 IS NOT NULL AND bytes = 2004'), 1);
   assert.equal(n('receta_fotos WHERE borrado_en IS NOT NULL'), 1);
@@ -100,6 +101,19 @@ test('importa todo, coincide campo a campo y no toca la carpeta que lee', () => 
   assert.equal(n("ids_usados WHERE clase = 'productos' AND id = 'quinoa'"), 1); // borrado: no se reutiliza
   assert.ok(n('receta_ingredientes WHERE producto_id IS NOT NULL') >= 5);
   assert.equal(n('pragma_foreign_key_check'), 0);
+
+  // Migración 002: ids UUID estables, referencias al UUID y fechas en UTC sin milisegundos.
+  const DATOS_TABLAS = ['recetas', 'productos', 'receta_ingredientes', 'receta_pasos', 'receta_versiones', 'receta_fotos', 'plan_comidas', 'compras', 'cocinadas', 'favoritas', 'chat_mensajes', 'ejecuciones_ia'];
+  for (const t of DATOS_TABLAS) for (const f of db.prepare(`SELECT id FROM ${t}`).all()) assert.match(String(f.id), ES_UUID, `${t}: ${f.id}`);
+  const rid = uuidDe('recetas', 'prueba-de-base');
+  assert.equal(n(`recetas WHERE id = '${rid}' AND slug = 'prueba-de-base'`), 1);
+  assert.equal(n(`plan_comidas WHERE receta_id = '${rid}'`), 1);
+  assert.equal(n(`favoritas WHERE receta_id = '${rid}'`), 1);
+  assert.equal(n(`cocinadas WHERE receta_id = '${rid}'`), 1);
+  assert.equal(n(`chat_mensajes WHERE receta_id = '${rid}'`), 2);
+  for (const [t, c] of [['receta_versiones', 'fecha'], ['receta_fotos', 'fecha'], ['cocinadas', 'fecha'], ['chat_mensajes', 'fecha'], ['ejecuciones_ia', 'empezo_en']]) {
+    assert.equal(n(`${t} WHERE ${c} IS NOT NULL AND ${c} NOT GLOB '????-??-??T??:??:??Z'`), 0, `${t}.${c}`);
+  }
   db.close();
 });
 
@@ -108,8 +122,8 @@ test('la comprobación se entera si algo de la base no es igual', () => {
   const db = new DatabaseSync(BASE);
   assert.deepEqual(comprobar(db, origen), []);
   const cambios: [string, RegExp][] = [
-    ["UPDATE receta_pasos SET texto = 'otro' WHERE receta_id = 'prueba-de-base'", /prueba-de-base\.json: pasos/],
-    ["UPDATE productos SET estado = 'acabo' WHERE id = 'sal'", /despensa: sal/],
+    ["UPDATE receta_pasos SET texto = 'otro' WHERE receta_id = (SELECT id FROM recetas WHERE slug = 'prueba-de-base')", /prueba-de-base\.json: pasos/],
+    ["UPDATE productos SET estado = 'acabo' WHERE slug = 'sal'", /despensa: sal/],
     ['UPDATE cocinadas SET estrellas = 1', /hechas/],
     ['DELETE FROM chat_mensajes WHERE orden = 2', /chats\//],
     ["UPDATE receta_fotos SET sha256 = 'x'", /foto /],

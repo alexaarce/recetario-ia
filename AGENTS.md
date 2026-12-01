@@ -26,12 +26,12 @@ Requirements: Node.js 24 or newer. There is no build step: Node runs the TypeScr
 ## Data conventions
 
 - Names in lowercase `snake_case`; table names in plural.
-- `id` is a UUID. (Some tables do not follow this yet: see "Where the schema does not follow the convention yet" in [docs/DATA-MODEL.md](docs/DATA-MODEL.md).)
+- `id` is a UUID (enforced by a `CHECK`). Records that come from the JSON files get a stable UUID from `src/base/uuids.ts`; readable ids stay in `slug`.
 - Dates in UTC, ISO 8601 with `Z`: `2026-01-31T10:30:00Z`. Calendar days: `YYYY-MM-DD`.
 - Every data table has `id`, `creado_en`, `creado_por`, `actualizado_en`, `actualizado_por`, `borrado_en`.
 - Never delete rows: set `borrado_en`.
-- Schema changes go in a **new** numbered file in `migraciones/` (`002_name.sql`). Never edit a migration that already exists.
-- One SQLite database per app: `data/<id>.db` (here `data/recetario.db`).
+- Schema changes go in a **new** numbered file in `migraciones/` (`003_name.sql`). Never edit a migration that already exists.
+- Storage today is JSON in `datos/`; SQLite (`data/recetario.db`) is the next phase, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#storage-today-json-next-sqlite). One SQLite database per app: `data/<id>.db`.
 - Writes to JSON go through `src/almacen.ts` (atomic write) inside the write lock (`src/bloqueo.ts`).
 
 ## Code conventions

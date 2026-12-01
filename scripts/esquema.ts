@@ -1,25 +1,23 @@
 // Writes salida/esquema.json: the database schema built from migraciones/*.sql in an in-memory SQLite,
 // plus a check against the data convention (snake_case, plural tables, common fields).
 // It never opens a real database. Usage: npm run esquema
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { DatabaseSync } from 'node:sqlite';
 import { RAIZ } from '../src/config.ts';
+import { abrirBase } from '../src/base/migraciones.ts';
 
 const COMUNES = ['id', 'creado_en', 'creado_por', 'actualizado_en', 'actualizado_por', 'borrado_en'];
 // Technical tables: they track the database itself, not app data, so the common fields do not apply.
 const TECNICAS = new Set(['migraciones', 'cambios', 'ids_usados']);
 // How each table's id is generated today (the schema alone cannot tell). See docs/DATA-MODEL.md.
 const IDS: Record<string, string> = {
-  recetas: 'slug', productos: 'slug', compras: 'hex12', cocinadas: 'hex12', cambios: 'integer',
-  ids_usados: 'composite (clase, id)', migraciones: 'file name',
+  cambios: 'integer', ids_usados: 'composite (clase, id)', migraciones: 'file name',
 };
 
-const db = new DatabaseSync(':memory:');
-db.exec('CREATE TABLE migraciones (nombre TEXT PRIMARY KEY, aplicada_en TEXT NOT NULL) STRICT;');
+// Same path as the app: abrirBase applies every migration in order (and registers uuid_de), here in memory.
+const db = abrirBase(':memory:');
 const carpeta = path.join(RAIZ, 'migraciones');
 const archivos = readdirSync(carpeta).filter(f => /^\d{3}_[a-z0-9_]+\.sql$/.test(f)).sort();
-for (const f of archivos) db.exec(readFileSync(path.join(carpeta, f), 'utf8'));
 
 const snake = (s: string) => /^[a-z][a-z0-9]*(_[a-z0-9]+)*$/.test(s);
 const tablas = db.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name").all()

@@ -22,7 +22,7 @@ Healthy recipes end up scattered across screenshots, notes, chats and videos. Wh
 
 ## Architecture
 
-A small Node.js server with no framework and no build step serves a plain-JavaScript page and stores your data locally (JSON files today, SQLite through `node:sqlite` next, one database per app in `data/<id>.db`). It only listens on `127.0.0.1`, protects every change with a CSRF token and reads AI keys only from environment variables. The AI provider (Claude, OpenAI or a local model with Ollama) is chosen with an environment variable, without touching the app logic.
+A small Node.js server with no framework and no build step serves a plain-JavaScript page. **Today your data is stored as JSON files in `datos/`.** The next phase moves the app to SQLite (`node:sqlite`, one database per app in `data/<id>.db`): the schema and an importer that builds and checks `data/recetario.db` are already done, and the [step-by-step plan](docs/ARCHITECTURE.md#storage-today-json-next-sqlite) is in the architecture document. The server only listens on `127.0.0.1`, protects every change with a CSRF token and reads AI keys only from environment variables. The AI provider (Claude, OpenAI or a local model with Ollama) is chosen with an environment variable, without touching the app logic.
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): stack, component diagram, data flow, scaling, security and AI providers.
 - [docs/DATA-MODEL.md](docs/DATA-MODEL.md) and [salida/esquema.json](salida/esquema.json): database schema and conventions.

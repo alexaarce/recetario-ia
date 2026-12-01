@@ -4,6 +4,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import type { DatabaseSync, SQLInputValue } from 'node:sqlite';
 import { normalizar, slug } from '../almacen.ts';
 import { ahoraUTC } from './migraciones.ts';
+import { uuidDe } from './uuids.ts';
 import type { Objeto, Origen } from './origen.ts';
 
 export type Informe = { avisos: string[]; sinColumna: string[] };
@@ -21,6 +22,16 @@ export function momento(v: unknown, reserva: Date): string {
   }
   return ahoraUTC(reserva);
 }
+
+/** Un momento opcional: en UTC sin milisegundos si se entiende; si falta o no se entiende, null. */
+export const utcONull = (v: unknown): string | null =>
+  (typeof v === 'string' && v && !Number.isNaN(Date.parse(/^\d{4}-\d{2}-\d{2}$/.test(v) ? `${v}T00:00:00Z` : v)) ? momento(v, new Date(0)) : null);
+
+/** Ids de la base (migración 002): UUID estable a partir del id de los JSON. */
+export const idReceta = (slug: unknown) => uuidDe('recetas', String(slug));
+export const idProducto = (slug: unknown) => uuidDe('productos', String(slug));
+export const idCompra = (id: unknown) => uuidDe('compras', String(id));
+export const idCocinada = (id: unknown) => uuidDe('cocinadas', String(id));
 
 const fijos = (creado: string, actualizado: string, procedencia: string, ref: string | null, borrado: string | null = null) => ({
   creado_en: creado < actualizado ? creado : actualizado, creado_por: 'importado',
@@ -59,7 +70,7 @@ export function importar(db: DatabaseSync, o: Origen): Informe {
       if (et?.e.g_por) revisar(`etiqueta ${et.nombre} g_por`, et.e.g_por, ['cda']);
       const cuando = momento(null, fecha);
       insertar('productos', {
-        id: pid, ...elegir(p, ['nombre', 'categoria', 'estado']),
+        id: idProducto(pid), slug: pid, ...elegir(p, ['nombre', 'categoria', 'estado']),
         proteina_100g: et?.e.proteina, azucar_100g: et?.e.azucar, g_cda: et?.e.g_por?.cda,
         ...fijos(cuando, cuando, 'importado_json', ref),
       });
@@ -74,7 +85,7 @@ export function importar(db: DatabaseSync, o: Origen): Informe {
       informe.avisos.push(`La etiqueta «${nombre}» no tenía producto en la despensa: se crea como «Se acabó» en «Otros».`);
       nuevoProducto({ id: slug(nombre) || randomUUID(), nombre, categoria: 'Otros', estado: 'acabo' }, o.etiquetas!.ruta, o.etiquetas!.fecha);
     }
-    const productoDe = (nombre: unknown) => (typeof nombre === 'string' ? productos.get(normalizar(nombre)) ?? null : null);
+    const productoDe = (nombre: unknown) => { const pid = typeof nombre === 'string' ? productos.get(normalizar(nombre)) : undefined; return pid ? idProducto(pid) : null; };
 
     // ---- Recetas, activas y de la papelera ----
     const nombres = new Map<string, string>(); // id → nombre
@@ -102,34 +113,36 @@ export function importar(db: DatabaseSync, o: Origen): Informe {
       const borrado = s.borradaEn ? ahoraUTC(s.borradaEn) : null;
       const comun = fijos(creado, actualizado, procedencia, ref, borrado);
       insertar('recetas', {
-        id: rid, ...elegir(r, CAMPOS_RECETA), compartida_con: JSON.stringify(r.compartida_con ?? []), editada: !!r.editada,
+        id: idReceta(rid), slug: rid, ...elegir(r, CAMPOS_RECETA), importada: utcONull(r.importada), compartida_con: JSON.stringify(r.compartida_con ?? []), editada: !!r.editada,
         ...Object.fromEntries(JSON_RECETA.map(c => [c, texto(r[c])])), ...comun,
       });
       apuntarId.run('recetas', rid);
+      const uid = idReceta(rid);
+      if (r.importada && !utcONull(r.importada)) informe.avisos.push(`«${rid}»: la fecha de importación no se entiende y queda vacía.`);
 
       (r.ingredientes ?? []).forEach((i: Objeto, n: number) => {
         revisar(`${s.ruta} ingrediente ${n + 1}`, i, [...CAMPOS_INGREDIENTE, 'gramos_aprox', 'ml', 'opcional', 'producto']);
         insertar('receta_ingredientes', {
-          id: randomUUID(), receta_id: rid, orden: n + 1, ...elegir(i, CAMPOS_INGREDIENTE),
+          id: randomUUID(), receta_id: uid, orden: n + 1, ...elegir(i, CAMPOS_INGREDIENTE),
           gramos_aprox: !!i.gramos_aprox, ml: !!i.ml, opcional: !!i.opcional,
           producto_id: productoDe(i.producto), producto_nombre: i.producto, ...comun,
         });
       });
       (r.pasos ?? []).forEach((p: Objeto, n: number) => {
         revisar(`${s.ruta} paso ${n + 1}`, p, ['texto']);
-        insertar('receta_pasos', { id: randomUUID(), receta_id: rid, orden: n + 1, texto: p.texto, ...comun });
+        insertar('receta_pasos', { id: randomUUID(), receta_id: uid, orden: n + 1, texto: p.texto, ...comun });
       });
       for (const v of r.versiones ?? []) {
         revisar(`${s.ruta} versión`, v, ['version', 'fecha', 'cambio', 'receta']);
         const cuando = momento(v.fecha, s.fecha);
-        insertar('receta_versiones', { id: randomUUID(), receta_id: rid, ...elegir(v, ['version', 'fecha', 'cambio']), receta: JSON.stringify(v.receta), ...fijos(cuando, cuando, procedencia, ref, borrado) });
+        insertar('receta_versiones', { id: randomUUID(), receta_id: uid, ...elegir(v, ['version', 'cambio']), fecha: utcONull(v.fecha), receta: JSON.stringify(v.receta), ...fijos(cuando, cuando, procedencia, ref, borrado) });
       }
       (r.fotos ?? []).forEach((f: Objeto, n: number) => {
         revisar(`${s.ruta} foto`, f, ['archivo', 'fecha', 'portada', 'fuente']);
         const cuando = momento(f.fecha, s.fecha);
         const ruta = `fotos/${rid}/${f.archivo}`;
         if (!o.fotos.has(ruta)) informe.avisos.push(`Falta el archivo ${ruta}: la foto entra sin tamaño ni huella.`);
-        ponerFoto({ receta_id: rid, orden: n + 1, archivo: f.archivo, fecha: f.fecha, portada: !!f.portada, es_captura: !!f.fuente, ...fijos(cuando, cuando, procedencia, ref, borrado) }, ruta);
+        ponerFoto({ receta_id: uid, orden: n + 1, archivo: f.archivo, fecha: utcONull(f.fecha), portada: !!f.portada, es_captura: !!f.fuente, ...fijos(cuando, cuando, procedencia, ref, borrado) }, ruta);
       });
     }
 
@@ -139,7 +152,7 @@ export function importar(db: DatabaseSync, o: Origen): Informe {
       const m = /^papelera\/fotos\/(.+)-([a-f0-9]{12}\.(?:jpg|png|webp))$/.exec(ruta);
       if (!m || !nombres.has(m[1])) { informe.avisos.push(`Foto sin receta que la cite, no entra en la base: ${ruta}`); continue; }
       const cuando = ahoraUTC(a.fecha);
-      ponerFoto({ receta_id: m[1], orden: 0, archivo: m[2], fecha: null, portada: false, es_captura: false, ...fijos(cuando, cuando, 'importado_json', ruta, cuando) }, ruta);
+      ponerFoto({ receta_id: idReceta(m[1]), orden: 0, archivo: m[2], fecha: null, portada: false, es_captura: false, ...fijos(cuando, cuando, 'importado_json', ruta, cuando) }, ruta);
     }
 
     // ---- Plan ----
@@ -148,7 +161,7 @@ export function importar(db: DatabaseSync, o: Origen): Informe {
         revisar(`plan ${fecha} ${m}`, c, ['receta', 'escala']);
         const cuando = ahoraUTC(o.plan!.fecha);
         if (!nombres.has(c.receta)) informe.avisos.push(`El plan del ${fecha} cita una receta que no está: «${c.receta}».`);
-        insertar('plan_comidas', { id: randomUUID(), fecha, momento: m, receta_id: c.receta, receta_nombre: nombres.get(c.receta), escala: c.escala, ...fijos(cuando, cuando, 'importado_json', o.plan!.ruta) });
+        insertar('plan_comidas', { id: randomUUID(), fecha, momento: m, receta_id: idReceta(c.receta), receta_nombre: nombres.get(c.receta), escala: c.escala, ...fijos(cuando, cuando, 'importado_json', o.plan!.ruta) });
       }
     }
 
@@ -156,7 +169,7 @@ export function importar(db: DatabaseSync, o: Origen): Informe {
     (o.compra?.datos.items ?? []).forEach((i, n) => {
       revisar(`compra ${i.id}`, i, ['id', 'nombre', 'categoria', 'para', 'tachado']);
       const cuando = ahoraUTC(o.compra!.fecha);
-      insertar('compras', { id: i.id, orden: n + 1, nombre: i.nombre, categoria: i.categoria, producto_id: productoDe(i.nombre), para: JSON.stringify(i.para ?? []), tachado: !!i.tachado, ...fijos(cuando, cuando, 'importado_json', o.compra!.ruta) });
+      insertar('compras', { id: idCompra(i.id), orden: n + 1, nombre: i.nombre, categoria: i.categoria, producto_id: productoDe(i.nombre), para: JSON.stringify(i.para ?? []), tachado: !!i.tachado, ...fijos(cuando, cuando, 'importado_json', o.compra!.ruta) });
     });
 
     // ---- «Cómo me salió» y favoritas ----
@@ -164,13 +177,13 @@ export function importar(db: DatabaseSync, o: Origen): Informe {
       revisar(p.ruta, p.datos as Objeto, ['favoritas', 'hechas']);
       (p.datos.favoritas ?? []).forEach((rid, n) => {
         const cuando = ahoraUTC(p.fecha);
-        insertar('favoritas', { id: randomUUID(), usuario: p.usuario, receta_id: rid, orden: n + 1, ...fijos(cuando, cuando, 'importado_json', p.ruta) });
+        insertar('favoritas', { id: randomUUID(), usuario: p.usuario, receta_id: idReceta(rid), orden: n + 1, ...fijos(cuando, cuando, 'importado_json', p.ruta) });
       });
       for (const h of p.datos.hechas ?? []) {
         const campos = ['version', 'fecha', 'escala', 'estrellas', 'cambie', 'salio', 'proxima', 'foto'];
         revisar(`${p.ruta} hecha ${h.id}`, h, ['id', 'receta', 'chips', ...campos]);
         const cuando = momento(h.fecha, p.fecha);
-        insertar('cocinadas', { id: h.id, usuario: p.usuario, receta_id: h.receta, ...elegir(h, campos), chips: JSON.stringify(h.chips ?? []), ...fijos(cuando, cuando, 'importado_json', p.ruta) });
+        insertar('cocinadas', { id: idCocinada(h.id), usuario: p.usuario, receta_id: idReceta(h.receta), ...elegir(h, campos), fecha: cuando, chips: JSON.stringify(h.chips ?? []), ...fijos(cuando, cuando, 'importado_json', p.ruta) });
       }
     }
 
@@ -180,7 +193,7 @@ export function importar(db: DatabaseSync, o: Origen): Informe {
         const campos = ['rol', 'texto', 'hipotesis', 'paso', 'version', 'fecha'];
         revisar(`${c.ruta} mensaje ${n + 1}`, m, ['propuesta', ...campos]);
         const cuando = momento(m.fecha, c.fecha);
-        insertar('chat_mensajes', { id: randomUUID(), usuario: c.usuario, receta_id: c.receta, orden: n + 1, ...elegir(m, campos), propuesta: texto(m.propuesta), ...fijos(cuando, cuando, 'importado_json', c.ruta) });
+        insertar('chat_mensajes', { id: randomUUID(), usuario: c.usuario, receta_id: idReceta(c.receta), orden: n + 1, ...elegir(m, campos), fecha: utcONull(m.fecha), propuesta: texto(m.propuesta), ...fijos(cuando, cuando, 'importado_json', c.ruta) });
       });
     }
 
