@@ -40,7 +40,7 @@ Everything else works without AI.
 ## Installation
 
 ```bash
-git clone https://github.com/<your-user>/recetario-ia.git
+git clone https://github.com/alexaarce/recetario-ia.git
 cd recetario-ia
 npm install
 cp .env.example .env      # optional: only needed for AI settings
