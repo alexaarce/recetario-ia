@@ -1,0 +1,25 @@
+{
+  "_que_es": "Reglas que comprueba la propia app (no solo la IA). Son de ejemplo: cámbialas por las tuyas o deja las listas vacías. Las palabras se comparan en minúsculas y sin tildes, y también valen en plural. «prohibidos»: lo que propone la IA no se puede guardar si lleva algo de aquí. «avisar»: se añade siempre un aviso a la receta.",
+  "prohibidos": [
+    {
+      "id": "vegetariano",
+      "texto": "Vegetariano: sin carne ni pescado (regla de ejemplo)",
+      "palabras": ["carne", "pollo", "pavo", "ternera", "cerdo", "cordero", "jamon", "chorizo", "bacon", "beicon", "salchicha", "pescado", "atun", "salmon", "bacalao", "merluza", "sardina", "anchoa", "gamba", "langostino", "marisco", "mejillon", "calamar", "pulpo", "gelatina"],
+      "excepto": ["vegetariano", "vegetal", "sin carne"]
+    },
+    {
+      "id": "gluten",
+      "texto": "Sin gluten (regla de ejemplo)",
+      "palabras": ["trigo", "cebada", "centeno", "espelta", "kamut", "seitan", "cuscus", "bulgur", "pan rallado", "pan", "pasta"],
+      "excepto": ["sin gluten", "trigo sarraceno", "pasta de arroz"]
+    }
+  ],
+  "avisar": [
+    {
+      "id": "frutos-secos",
+      "texto": "frutos secos",
+      "palabras": ["almendra", "nuez", "nueces", "anacardo", "pistacho", "avellana", "cacahuete", "mani", "pinon", "macadamia"],
+      "excepto": ["nuez moscada"]
+    }
+  ]
+}

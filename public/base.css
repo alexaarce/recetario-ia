@@ -1,0 +1,50 @@
+/* Estilos comunes. Los colores y medidas salen de /tokens.css (config/tokens.css). */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; background: var(--papel); color: var(--tinta);
+  font: 400 15px/1.55 var(--sans);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+a { color: var(--frambuesa); }
+:focus-visible { outline: 3px solid var(--frambuesa); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+.pantalla { max-width: 520px; margin: 0 auto; padding: 56px var(--margen) 32px; }
+.ante { font: 500 20px/1 var(--mano); color: var(--frambuesa); }
+.titulo { margin: 4px 0 0; font: 700 38px/1 var(--serif); letter-spacing: -0.01em; }
+.ayuda { font-size: 13px; color: var(--suave); }
+.texto { color: var(--tinta-2); max-width: 36em; }
+
+.campo-grupo { margin-top: 16px; }
+.etiqueta { display: block; font: 700 14px var(--sans); margin-bottom: 6px; }
+.campo {
+  width: 100%; min-height: 48px; padding: 12px 14px; border-radius: var(--radio-campo);
+  border: 1px solid var(--borde-entrada); background: var(--tarjeta); color: var(--tinta);
+  font: 16px/1.4 var(--sans);
+}
+.btn1 {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 20px;
+  border: 0; border-radius: var(--radio-boton); background: var(--tinta); color: #fff;
+  font: 700 15px var(--sans); cursor: pointer;
+}
+.btn2 {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 18px;
+  border: 1px solid var(--borde-campo); border-radius: var(--radio-boton); background: var(--tarjeta); color: var(--tinta);
+  font: 700 15px var(--sans); cursor: pointer;
+}
+.ancho { width: 100%; }
+
+.aviso {
+  display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; padding: 12px 14px;
+  border-radius: var(--radio-campo); background: var(--rosa); color: var(--tinta); font-size: 14px;
+}
+.aviso::before { content: "!"; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--tinta); color: #fff; font-weight: 800; text-align: center; line-height: 22px; }
+.aviso:empty { display: none; }
+
+.tarjeta { background: var(--tarjeta); border: 1px solid var(--linea); border-radius: var(--radio-tarjeta); padding: 16px; }
+.pie { margin-top: 28px; display: flex; justify-content: space-between; align-items: center; }
+.cuaderno {
+  margin-top: 18px; font: 500 21px/34px var(--mano); color: var(--tinta-2);
+  background: repeating-linear-gradient(transparent 0 33px, var(--linea) 33px 34px);
+}

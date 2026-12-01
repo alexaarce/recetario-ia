@@ -1,0 +1,17 @@
+{
+  "app": "ejemplo",
+  "version": 1,
+  "actualizado": "2026-12-01T10:00:00Z",
+  "objetivos": [
+    { "texto": "Al menos 15 g de proteína en el desayuno", "momento": "Desayuno", "nutriente": "proteina", "min_g": 15 }
+  ],
+  "por_comida": {
+    "Cena": ["Cenas ligeras, con verdura"]
+  },
+  "priorizar": ["Legumbres", "Verdura de temporada"],
+  "limitar": [
+    { "texto": "Azúcar añadido", "palabras": ["azucar", "sirope"] }
+  ],
+  "restricciones": [],
+  "notas": ["Archivo de ejemplo: cámbialo en data/pautas.json o borra el archivo para no usar pautas."]
+}

@@ -1,0 +1,38 @@
+{
+  "nombre": "Recetario",
+  "puerto": 4400,
+  "direcciones": ["127.0.0.1", "::1"],
+  "rutas": {
+    "datos": "datos",
+    "salida": "salida",
+    "reglas": "data/reglas.md",
+    "aprendizajes": "data/aprendizajes.md",
+    "pautas": "data/pautas.json",
+    "ejemplo": "data/ejemplo"
+  },
+  "fotos": {
+    "lado_largo_px": 1600,
+    "max_mb": 8,
+    "tipos": ["image/jpeg", "image/png", "image/webp"]
+  },
+  "ia": {
+    "peticiones_dia": 60
+  },
+  "copias": {
+    "guardar": 30,
+    "borrar_antiguas": false
+  },
+  "despensa": {
+    "categorias": ["Frescos", "Nevera", "Congelador", "Harinas y almidones", "Cereales y semillas", "Endulzantes y chocolate", "Despensa seca", "Especias y condimentos", "Otros"],
+    "por_palabra": [
+      ["Harinas y almidones", "^(?:harina|almidon|fecula|maicena)"],
+      ["Endulzantes y chocolate", "chocolate|cacao|datil|miel\\b|maple|azucar|stevia|estevia|eritritol|sirope|panela"],
+      ["Cereales y semillas", "avena|arroz|quinoa|semilla|chia\\b|linaza|pasta\\b|granola|cereal|sarraceno|amaranto|mijo\\b"]
+    ]
+  },
+  "recetas": {
+    "momentos": ["Desayuno", "Comida", "Cena", "Snack"],
+    "categorias": ["Dulces y postres", "Desayunos", "Platos", "Panes y masas", "Snacks salados", "Técnicas base"],
+    "estados": ["Por probar", "Probada"]
+  }
+}

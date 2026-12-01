@@ -1,0 +1,127 @@
+{
+  "receta": {
+    "nombre": "Bolitas de cacao y avena",
+    "momento": "Snack",
+    "categoria": "Dulces y postres",
+    "raciones": null,
+    "prep_min": null,
+    "coccion_min": null,
+    "dificultad": null,
+    "equipo": [],
+    "ingredientes": [
+      {
+        "nombre": "Copos de avena",
+        "gramos": 23,
+        "ml": false,
+        "medida": null,
+        "opcional": false,
+        "grupo": null,
+        "no_visible": false
+      },
+      {
+        "nombre": "Bebida de coco",
+        "gramos": 100,
+        "ml": true,
+        "medida": null,
+        "opcional": false,
+        "grupo": null,
+        "no_visible": false
+      },
+      {
+        "nombre": "Pan rallado",
+        "gramos": null,
+        "ml": false,
+        "medida": "2 cdas",
+        "opcional": false,
+        "grupo": null,
+        "no_visible": false
+      },
+      {
+        "nombre": "Sal",
+        "gramos": null,
+        "ml": false,
+        "medida": null,
+        "opcional": false,
+        "grupo": null,
+        "no_visible": true
+      }
+    ],
+    "pasos": [
+      "Mezcla todo.",
+      "Forma bolitas y enfría."
+    ]
+  },
+  "no_visible": [
+    "cantidad de sal"
+  ],
+  "sugerencias": [
+    {
+      "tipo": "cambia",
+      "que": "Crema",
+      "antes": "pan rallado",
+      "despues": "harina de almendra",
+      "porque": "Sin gluten, siempre.",
+      "ingrediente": "Pan rallado",
+      "nuevo": {
+        "nombre": "Harina de almendra",
+        "gramos": null,
+        "medida": "2 cdas",
+        "opcional": false,
+        "grupo": null
+      },
+      "nota": null
+    },
+    {
+      "tipo": "pone",
+      "que": "Linaza molida",
+      "antes": null,
+      "despues": "1 cda",
+      "porque": "Liga y suma fibra.",
+      "ingrediente": null,
+      "nuevo": {
+        "nombre": "Linaza molida",
+        "gramos": null,
+        "medida": "1 cda",
+        "opcional": false,
+        "grupo": null
+      },
+      "nota": "Mezcla la linaza con la avena en el paso 1."
+    },
+    {
+      "tipo": "quita",
+      "que": "Sal",
+      "antes": "sal",
+      "despues": null,
+      "porque": "No se leía la cantidad.",
+      "ingrediente": "Sal",
+      "nuevo": null,
+      "nota": null
+    },
+    {
+      "tipo": "pone",
+      "que": "Jamón",
+      "antes": null,
+      "despues": "1 loncha de jamón",
+      "porque": "Esta tiene que descartarse.",
+      "ingrediente": null,
+      "nuevo": {
+        "nombre": "Jamón",
+        "gramos": null,
+        "medida": "1",
+        "opcional": false,
+        "grupo": null
+      },
+      "nota": null
+    },
+    {
+      "tipo": "quita",
+      "que": "Azúcar",
+      "antes": "azúcar",
+      "despues": null,
+      "porque": "No está en la receta: se descarta.",
+      "ingrediente": "Azúcar",
+      "nuevo": null,
+      "nota": null
+    }
+  ]
+}

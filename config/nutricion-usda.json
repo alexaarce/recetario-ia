@@ -1,0 +1,29 @@
+{
+  "_que_es": "Proteína y azúcares totales por 100 g, de USDA FoodData Central (SR Legacy, abril de 2018, dominio público). fdc = código del alimento en fdc.nal.usda.gov. 'g_por' = gramos de una medida casera según USDA (taza, cda, cdta, unidad), para los ingredientes que no traen gramos. Un valor null es que USDA no lo da: la estimación sale como incompleta. Se consulta con scripts/usda-csv.mjs sobre los CSV descargados de USDA.",
+  "fuente": "USDA FoodData Central, SR Legacy (2018-04)",
+  "alimentos": {
+    "cero": { "nombre": "Sin proteína ni azúcar (sal, bicarbonato, polvo de hornear, aceites, agua)", "fdc": null, "proteina": 0, "azucar": 0, "g_por": {} },
+    "patata_dulce_asada": { "nombre": "Sweet potato, cooked, baked in skin, flesh, without salt", "fdc": 168483, "proteina": 2.01, "azucar": 6.48, "g_por": {} },
+    "cottage_2": { "nombre": "Cheese, cottage, lowfat, 2% milkfat", "fdc": 172182, "proteina": 10.45, "azucar": 4, "g_por": { "taza": 226 } },
+    "cacao": { "nombre": "Cocoa, dry powder, unsweetened", "fdc": 169593, "proteina": 19.6, "azucar": 1.75, "g_por": { "taza": 86, "cda": 5.4 } },
+    "datil_medjool": { "nombre": "Dates, medjool", "fdc": 168191, "proteina": 1.81, "azucar": 66.47, "g_por": { "unidad": 24 } },
+    "vainilla": { "nombre": "Vanilla extract", "fdc": 173471, "proteina": 0.06, "azucar": 12.65, "g_por": { "cdta": 4.2, "cda": 13 } },
+    "chocolate_85": { "nombre": "Chocolate, dark, 70-85% cacao solids", "fdc": 170273, "proteina": 7.79, "azucar": 23.99, "g_por": {} },
+    "almendra_blanqueada": { "nombre": "Nuts, almonds, blanched", "fdc": 170568, "proteina": 21.4, "azucar": 4.63, "g_por": { "cda": 9.1 } },
+    "maple": { "nombre": "Syrups, maple", "fdc": 169661, "proteina": 0.04, "azucar": 60.46, "g_por": { "cda": 20 } },
+    "miel": { "nombre": "Honey", "fdc": 169640, "proteina": 0.3, "azucar": 82.1, "g_por": {} },
+    "banana": { "nombre": "Bananas, raw", "fdc": 173944, "proteina": 1.09, "azucar": 12.23, "g_por": { "unidad": 118, "taza": 225 } },
+    "crema_almendra": { "nombre": "Nuts, almond butter, plain, without salt added", "fdc": 168588, "proteina": 20.96, "azucar": 4.43, "g_por": { "cda": 16, "taza": 250 } },
+    "linaza": { "nombre": "Seeds, flaxseed (molida)", "fdc": 169414, "proteina": 18.29, "azucar": 1.55, "g_por": { "cda": 7, "cdta": 2.5 } },
+    "chia": { "nombre": "Seeds, chia seeds, dried (USDA no da azúcares ni gramos por cucharada)", "fdc": 170554, "proteina": 16.54, "azucar": null, "g_por": {} },
+    "avena": { "nombre": "Cereals, oats, regular and quick, not fortified, dry", "fdc": 173904, "proteina": 13.15, "azucar": 0.99, "g_por": { "taza": 81 } },
+    "canela": { "nombre": "Spices, cinnamon, ground", "fdc": 171320, "proteina": 3.99, "azucar": 2.17, "g_por": { "cdta": 2.6, "cda": 7.8 } },
+    "sarraceno": { "nombre": "Buckwheat flour, whole-groat", "fdc": 170687, "proteina": 12.62, "azucar": 2.6, "g_por": { "taza": 120 } },
+    "yuca": { "nombre": "Tapioca, pearl, dry", "fdc": 169717, "proteina": 0.19, "azucar": 3.35, "g_por": {} },
+    "bebida_almendra": { "nombre": "Beverages, almond milk, unsweetened, shelf stable", "fdc": 174832, "proteina": 0.4, "azucar": 0.81, "g_por": { "taza": 262 } },
+    "fresa": { "nombre": "Strawberries, raw", "fdc": 167762, "proteina": 0.67, "azucar": 4.89, "g_por": {} },
+    "arandano_seco": { "nombre": "Cranberries, dried, sweetened", "fdc": 171723, "proteina": 0.17, "azucar": 72.56, "g_por": {} },
+    "manzana": { "nombre": "Apples, raw, with skin", "fdc": 171688, "proteina": 0.26, "azucar": 10.39, "g_por": { "unidad": 182 } },
+    "huevo": { "nombre": "Egg, whole, raw, fresh", "fdc": 171287, "proteina": 12.56, "azucar": 0.37, "g_por": { "unidad": 50 } }
+  }
+}

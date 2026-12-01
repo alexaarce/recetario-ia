@@ -1,0 +1,20 @@
+{
+  "nombre": "Bocados de avena y cacao",
+  "momento": "Snack",
+  "categoria": "Dulces y postres",
+  "raciones": 6,
+  "prep_min": 10,
+  "coccion_min": 9,
+  "dificultad": 1,
+  "equipo": ["horno"],
+  "ingredientes": [
+    { "nombre": "Copos de avena", "gramos": 80, "medida": "1 taza", "opcional": false, "grupo": null },
+    { "nombre": "Banana madura", "gramos": null, "medida": "1", "opcional": false, "grupo": null },
+    { "nombre": "Cacao puro", "gramos": 10, "medida": "2 cdas", "opcional": false, "grupo": null },
+    { "nombre": "Almendra picada", "gramos": 60, "medida": null, "opcional": false, "grupo": null },
+    { "nombre": "Canela", "gramos": null, "medida": "1/2 cdta", "opcional": false, "grupo": null }
+  ],
+  "pasos": ["Machaca la banana con la almendra.", "Mezcla con la avena, el cacao y la canela.", "Forma 6 bocados y aplánalos.", "Horno a 180 °C, 12 min. Están listos cuando la base está firme."],
+  "por_que": ["La banana liga y endulza a la vez."],
+  "avisos": ["Propuesta sin probar."]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "recetario-ia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local healthy recipe book with AI help: recipes, pantry, shopping list and weekly plan.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/servidor.ts",
+    "ejemplo": "node scripts/cargar-ejemplo.ts",
+    "copia": "node scripts/copia.ts",
+    "test": "node --test pruebas/",
+    "contraste": "node scripts/contraste.mjs",
+    "importar-base": "node scripts/importar-base.ts",
+    "iconos": "node scripts/icono-png.mjs"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "license": "MIT",
+  "author": "Alexandra Arce"
+}

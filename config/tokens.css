@@ -1,0 +1,47 @@
+/* Recetario · tokens de diseño (Plan A · Planner rosa, diseno/BRIEF.md punto 4).
+   Cambiar un color o una letra es cambiar este archivo, no el código.
+   Contraste medido con scripts/contraste.mjs (fórmula WCAG de WebAIM). */
+:root {
+  /* Base */
+  --papel:        #FBF6F1;
+  --tarjeta:      #FFFDFB;
+  --linea:        #EADDD3;
+  --linea-2:      #E3D3C7;
+  --borde-campo:  #CDB8A9;  /* bordes de botones con texto (decorativo) */
+  --borde-entrada:#98887D;  /* bordes de campos, casillas e interruptor apagado: 3,18:1 (decisión 2) */
+  --tinta:        #3A2A22;
+  --tinta-2:      #5B4338;
+  --suave:        #7A5F52;
+
+  /* Acento */
+  --frambuesa:    #9E4F46;
+
+  /* Fondos suaves (texto siempre en --tinta) */
+  --rosa:         #F3D9D4;
+  --salvia:       #DDE6D8;
+  --mantequilla:  #F6E8C9;
+  --albaricoque:  #F2D3BC;
+  --resalte:      #F6DCC8;
+  --crema-2:      #F1E7DE;
+  --verde-suave:  #EEF2EA;
+
+  /* Puntos de estado (siempre con texto al lado) */
+  --punto-ok:     #7E9A73;
+  --punto-parte:  #C98A2E;
+  --punto-nada:   #D9CCC2;
+  --punto-no:     #9E4F46; /* No encaja (frambuesa), siempre con su palabra */
+  --texto-aviso:  #8A5A1A;
+  --estrella:     #B97F56;  /* era #C98A5E (2,69:1); oscurecido a 3,14:1 (decisión 2) */
+
+  /* Letra */
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --mano:  'Caveat', cursive;
+  --sans:  'Nunito Sans', system-ui, sans-serif;
+
+  /* Medidas */
+  --margen: 16px;
+  --radio-tarjeta: 16px;
+  --radio-boton: 12px;
+  --radio-campo: 14px;
+  --toque: 44px;
+}

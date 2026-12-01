@@ -1,0 +1,15 @@
+{
+  "resumen": "Con 3 dátiles le faltó dulzor: el dátil es lo único que endulza. Vuelve a los 4, o suma media banana si no tienes más dátiles.",
+  "propuesta": {
+    "titulo": "Vuelven los 4 dátiles",
+    "cambios": [
+      { "tipo": "cambia", "que": "Dátiles Medjool", "antes": "3", "despues": "4", "porque": "Es el único endulzante de la receta." }
+    ],
+    "ingredientes": [
+      { "nombre": "Puré de calabaza cocida", "gramos": 225, "medida": "1 taza", "opcional": false, "grupo": null },
+      { "nombre": "Yogur natural", "gramos": 113, "medida": "1/2 taza", "opcional": false, "grupo": null },
+      { "nombre": "Dátiles Medjool sin hueso", "gramos": 60, "medida": "4", "opcional": false, "grupo": null }
+    ],
+    "pasos": ["Licúa todo.", "Horno a 170 °C, 20-25 min."]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "respuesta": "Para ahora y déjalo **1 min en reposo**: el calor sigue cuajando la miga por dentro. Después, 15 s más y mira el centro.",
+  "hipotesis": "Puede que sobre líquido: la cucharada extra pensada para el horno.",
+  "propuesta": {
+    "titulo": "A media potencia y con reposo",
+    "cambios": [
+      { "tipo": "cambia", "que": "Paso 3", "antes": "90 s a 800 W", "despues": "2 min al 50 %, en tandas de 30 s", "porque": "A media potencia la miga cuaja antes de que el agua hierva." },
+      { "tipo": "pone", "que": "Paso 4", "antes": null, "despues": "Reposo de 1 min antes de probar", "porque": "El centro termina de cuajar con el calor que guarda." }
+    ],
+    "ingredientes": [
+      { "nombre": "Yogur natural", "gramos": 90, "medida": null, "opcional": false, "grupo": null },
+      { "nombre": "Harina de almendra", "gramos": 14, "medida": "2 cdas", "opcional": false, "grupo": null },
+      { "nombre": "Cacao", "gramos": 8, "medida": "1,5 cdas", "opcional": false, "grupo": null },
+      { "nombre": "Polvo de hornear", "gramos": 2, "medida": "1/2 cdta", "opcional": false, "grupo": null },
+      { "nombre": "Maple o miel", "gramos": 20, "medida": "1 cda", "opcional": false, "grupo": null },
+      { "nombre": "Chocolate picado", "gramos": 15, "medida": null, "opcional": false, "grupo": null }
+    ],
+    "pasos": ["Bate el yogur.", "Mezcla todo y añade el chocolate.", "Microondas al 50 %, 2 min en tandas de 30 s.", "Reposo de 1 min antes de probar."]
+  }
+}
